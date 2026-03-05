@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damian Mendoza | Fullstack Developer</title>
+    <style>
+        :root {
+            --primary: #2d3436;
+            --accent: #00b894;
+            --text: #636e72;
+            --bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        h1 { color: var(--primary); margin: 0; font-size: 2.5rem; }
+        .subtitle { color: var(--accent); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--accent);
+        }
+
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .card a { 
+            color: var(--accent); 
+            text-decoration: none; 
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        footer { text-align: center; padding: 3rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DAMIAN MENDOZA</h1>
+    <div class="subtitle">Desarrollador Fullstack</div>
+    <p>Especialista en Laravel, WordPress y Soluciones Digitales Escalables</p>
+    <div class="skills">
+        <span class="skill-tag">PHP / Laravel</span>
+        <span class="skill-tag">WordPress / WooCommerce</span>
+        <span class="skill-tag">JavaScript / AngularJS</span>
+        <span class="skill-tag">SQL Server / MySQL</span>
+        <span class="skill-tag">Inglés C2</span>
+    </div>
+</header>
+
+<div class="container">
+    <h2 class="section-title">Portafolio Seleccionado</h2>
+    <div class="portfolio-grid">
+        <div class="card">
+            <h3>Omnity SLS</h3>
+            <p>Plataforma corporativa con enfoque en servicios logísticos y legales.</p>
+            <a href="https://www.omnitysls.com" target="_blank">Visitar sitio →</a>
+        </div>
+        <div class="card">
+            <h3>AV Securities</h3>
+            <p>Desarrollo para el sector financiero con altos estándares de seguridad.</p>
+            <a href="https://www.avsecurities.com" target="_blank">Visitar sitio →</a>
+        </div>
+        <div class="card">
+            <h3>AV Financial Group</h3>
+            <p>Estructura robusta para servicios financieros internacionales.</p>
+            <a href="https://www.avfinancialgroup.com/" target="_blank">Visitar sitio →</a>
+        </div>
+        <div class="card">
+            <h3>EW Advisors</h3>
+            <p>Consultoría de negocios con diseño limpio y optimizado.</p>
+            <a href="https://www.ewadvisors.net/" target="_blank">Visitar sitio →</a>
+        </div>
+        <div class="card">
+            <h3>Grycon</h3>
+            <p>Soluciones de ingeniería y construcción con gestión de contenidos.</p>
+            <a href="https://grycon.net" target="_blank">Visitar sitio →</a>
+        </div>
+        <div class="card">
+            <h3>Atlantis University</h3>
+            <p>Portal educativo complejo para gestión académica y de usuarios.</p>
+            <a href="https://atlantisuniversity.edu" target="_blank">Visitar sitio →</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Contact: jdamian.m86@gmail.com | Caracas, Venezuela</p>
+    <p><a href="https://github.com/javdamian" style="color: var(--primary);">GitHub Profile</a></p>
+</footer>
+
+</body>
+</html>

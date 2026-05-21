@@ -1,147 +1,297 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Damian Mendoza | Fullstack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #2d3436;
             --accent: #00b894;
+            --accent-dark: #009874;
+            --accent-soft: #e8f8f4;
             --text: #636e72;
-            --bg: #f9f9f9;
+            --bg: #f4f6f6;
+            --surface: #ffffff;
+            --shadow: 0 4px 20px rgba(45, 52, 54, 0.06);
+            --shadow-hover: 0 12px 32px rgba(0, 184, 148, 0.12);
+            --radius: 12px;
         }
 
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            font-family: 'DM Sans', 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.65;
             color: var(--text);
             background: var(--bg);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 184, 148, 0.08), transparent);
             margin: 0;
             padding: 0;
         }
 
         header {
-            background: white;
-            padding: 4rem 2rem;
+            background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%);
+            padding: 4.5rem 2rem 4rem;
             text-align: center;
-            border-bottom: 3px solid var(--accent);
+            border-bottom: none;
+            box-shadow: var(--shadow);
+            position: relative;
         }
 
-        h1 { color: var(--primary); margin: 0; font-size: 2.5rem; }
-        .subtitle { color: var(--accent); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-dark));
+        }
 
-        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1 {
+            color: var(--primary);
+            margin: 0 0 0.5rem;
+            font-size: clamp(1.75rem, 5vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            max-width: 36rem;
+            margin: 0 auto 0.25rem;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto 4rem;
+            padding: 0 1.25rem;
+        }
 
         .section-title {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 0.75rem;
         }
 
-        /* Portfolio Grid */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            margin: 0.75rem auto 0;
+        }
+
         .portfolio-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
         }
 
         .card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
+            background: var(--surface);
+            padding: 1.5rem 1.5rem 1.25rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
             border-left: 4px solid transparent;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-left-color 0.25s ease;
+            animation: fadeUp 0.5s ease backwards;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.3s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover,
+        .card:focus-within {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
             border-left-color: var(--accent);
         }
 
-        .card h3 { margin-top: 0; color: var(--primary); }
-        .card a { 
-            color: var(--accent); 
-            text-decoration: none; 
-            font-weight: bold;
-            display: inline-block;
-            margin-top: 10px;
+        .card h3 {
+            margin: 0 0 0.5rem;
+            color: var(--primary);
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 1rem;
+            transition: color 0.2s ease, gap 0.2s ease;
+        }
+
+        .card a:hover {
+            color: var(--accent-dark);
+            gap: 0.5rem;
+        }
+
+        .card a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
         .skills {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            gap: 0.5rem;
             margin-top: 2rem;
         }
 
         .skill-tag {
             background: var(--primary);
             color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        footer { text-align: center; padding: 3rem; font-size: 0.9rem; }
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            background: var(--accent-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.9rem;
+            background: var(--surface);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            color: var(--text);
+        }
+
+        footer p { margin: 0.35rem 0; }
+
+        footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover { color: var(--accent); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card { animation: none; }
+            .card:hover { transform: none; }
+            html { scroll-behavior: auto; }
+        }
     </style>
 </head>
 <body>
 
 <header>
     <h1>DAMIAN MENDOZA</h1>
-    <div class="subtitle">Desarrollador Fullstack</div>
-    <p>Especialista en Laravel, WordPress y Soluciones Digitales Escalables</p>
+    <div class="subtitle">Fullstack Developer</div>
+    <p class="tagline">Specialist in Laravel, WordPress, and Scalable Digital Solutions</p>
     <div class="skills">
         <span class="skill-tag">PHP / Laravel</span>
         <span class="skill-tag">WordPress / WooCommerce</span>
         <span class="skill-tag">JavaScript / AngularJS</span>
         <span class="skill-tag">SQL Server / MySQL</span>
-        <span class="skill-tag">Inglés C2</span>
+        <span class="skill-tag">English C2</span>
     </div>
 </header>
 
 <div class="container">
-    <h2 class="section-title">Portafolio Seleccionado</h2>
+    <h2 class="section-title">Selected Portfolio</h2>
     <div class="portfolio-grid">
         <div class="card">
             <h3>Omnity SLS</h3>
-            <p>Plataforma corporativa con enfoque en servicios logísticos y legales.</p>
-            <a href="https://www.omnitysls.com" target="_blank">Visitar sitio →</a>
+            <p>Corporate platform focused on logistics and legal services.</p>
+            <a href="https://www.omnitysls.com" target="_blank" rel="noopener noreferrer">Visit site →</a>
         </div>
         <div class="card">
             <h3>AV Securities</h3>
-            <p>Desarrollo para el sector financiero con altos estándares de seguridad.</p>
-            <a href="https://www.avsecurities.com" target="_blank">Visitar sitio →</a>
+            <p>Development for the financial sector with high security standards.</p>
+            <a href="https://www.avsecurities.com" target="_blank" rel="noopener noreferrer">Visit site →</a>
         </div>
         <div class="card">
             <h3>AV Financial Group</h3>
-            <p>Estructura robusta para servicios financieros internacionales.</p>
-            <a href="https://www.avfinancialgroup.com/" target="_blank">Visitar sitio →</a>
+            <p>Robust structure for international financial services.</p>
+            <a href="https://www.avfinancialgroup.com/" target="_blank" rel="noopener noreferrer">Visit site →</a>
         </div>
         <div class="card">
             <h3>EW Advisors</h3>
-            <p>Consultoría de negocios con diseño limpio y optimizado.</p>
-            <a href="https://www.ewadvisors.net/" target="_blank">Visitar sitio →</a>
+            <p>Business consulting with a clean, optimized design.</p>
+            <a href="https://www.ewadvisors.net/" target="_blank" rel="noopener noreferrer">Visit site →</a>
         </div>
         <div class="card">
             <h3>Grycon</h3>
-            <p>Soluciones de ingeniería y construcción con gestión de contenidos.</p>
-            <a href="https://grycon.net" target="_blank">Visitar sitio →</a>
+            <p>Engineering and construction solutions with content management.</p>
+            <a href="https://grycon.net" target="_blank" rel="noopener noreferrer">Visit site →</a>
         </div>
         <div class="card">
             <h3>Atlantis University</h3>
-            <p>Portal educativo complejo para gestión académica y de usuarios.</p>
-            <a href="https://atlantisuniversity.edu" target="_blank">Visitar sitio →</a>
+            <p>Complex educational portal for academic and user management.</p>
+            <a href="https://atlantisuniversity.edu" target="_blank" rel="noopener noreferrer">Visit site →</a>
+        </div>
+        <div class="card">
+            <h3>Alianza Salud</h3>
+            <p>WordPress subscription platform for health, wellness, and family protection with e-commerce and service orders.</p>
+            <a href="https://alianzasalud.com.ve/" target="_blank" rel="noopener noreferrer">Visit site →</a>
         </div>
     </div>
 </div>
 
 <footer>
-    <p>Contact: jdamian.m86@gmail.com | Caracas, Venezuela</p>
-    <p><a href="https://github.com/javdamian" style="color: var(--primary);">GitHub Profile</a></p>
+    <p>Contact: <a href="mailto:jdamian.m86@gmail.com">jdamian.m86@gmail.com</a> · Caracas, Venezuela</p>
+    <p><a href="https://github.com/javdamian" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
 </footer>
 
 </body>
